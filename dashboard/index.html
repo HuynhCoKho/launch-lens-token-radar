@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An offline research radar for protocols with no token recorded in a sealed DefiLlama snapshot.">
+  <title>Launch Lens — Token research radar</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="../data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to radar</a>
+  <aside class="sidebar" aria-label="Research navigation">
+    <div class="brand"><span class="lens" aria-hidden="true"></span><span>Launch<br><strong>Lens</strong></span></div>
+    <p class="sidebar-caption">Research workspace</p>
+    <nav aria-label="Radar views">
+      <button data-view="all" class="active"><span aria-hidden="true">◉</span> Launch radar <b id="nav-all"></b></button>
+      <button data-view="watchlist"><span aria-hidden="true">◇</span> Watchlist <b id="nav-watchlist"></b></button>
+      <button data-view="early"><span aria-hidden="true">⌁</span> Extended set <b id="nav-early"></b></button>
+      <button data-view="live"><span aria-hidden="true">▥</span> Recorded tokens <b id="nav-live"></b></button>
+      <button data-view="method"><span aria-hidden="true">≋</span> Method &amp; limits</button>
+    </nav>
+    <div class="sidebar-note"><span class="offline-dot"></span> Works entirely offline<p>One sealed snapshot.<br>Every estimate explained.</p></div>
+    <div class="sidebar-bottom">Built for independent<br>protocol research</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Protocol intelligence <span class="crumb">/</span> <strong id="view-crumb">Launch radar</strong></span><div class="snapshot-tag"><span aria-hidden="true">▣</span> Snapshot <time id="snapshot-date"></time></div></header>
+    <main id="main" tabindex="-1">
+      <div class="intro"><div><h1 id="page-title">Look before the launch.</h1><p id="page-description">Protocols with no token recorded, ranked by a transparent value model.</p></div><button id="export" class="secondary">Export visible rows <span aria-hidden="true">↓</span></button></div>
+      <section id="overview" class="overview" aria-label="Research overview">
+        <div class="universe-summary"><h2>A wider research universe</h2><div class="universe-number"><strong id="ranked-count">—</strong><span>protocols<br>on the radar</span></div><div class="coverage"><span><b id="watchlist-count">—</b> / <span id="watchlist-total">—</span> watchlist covered</span><span class="coverage-mark">Complete</span></div><p><span id="early-count">—</span> more beyond the house watchlist. Read every plan before committing capital.</p></div>
+        <div class="map-panel"><div class="map-heading"><h2>Size meets implied value</h2><span><i class="legend-dot"></i> Watchlist <i class="legend-dot early-dot"></i> Other candidates</span></div><div id="scatter" class="scatter" aria-label="Protocol TVL and implied value plot"></div></div>
+        <div class="model-note"><div class="note-mark" aria-hidden="true">ƒ</div><h2>Evidence in, assumptions out.</h2><p>TVL × peer multiple × growth × tracking maturity.</p><button class="text-button" data-view="method">Inspect the model</button><p class="small">A conditional market-cap analogue, not a token price or launch prediction.</p></div>
+      </section>
+      <section id="board-section" aria-labelledby="board-title">
+        <div class="section-heading"><div><h2 id="board-title">Launch radar</h2><span id="view-note">No token recorded in the snapshot</span></div><span class="row-count" id="row-count" aria-live="polite"></span></div>
+        <div class="filters" id="filters"><label class="search-label"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search protocols or chains" aria-label="Search protocols or chains"></label><label class="filter-label"><span>Category</span><select id="category" aria-label="Filter category"><option value="">All categories</option></select></label><label class="filter-label"><span>Chain</span><select id="chain" aria-label="Filter chain"><option value="">All chains</option></select></label><button id="reset" class="reset">Reset filters</button></div>
+        <div class="table-wrap"><table id="radar-table"><caption class="sr-only">Protocols ranked by conditional implied value. Select a protocol to inspect its evidence, model and farm plan.</caption><thead id="table-head"></thead><tbody id="table-body"></tbody></table><div id="empty" class="empty" hidden><h3>No protocols match these filters.</h3><p>Try a different chain or category, or clear your search.</p><button id="empty-reset" class="secondary">Clear filters</button></div></div>
+        <div class="table-foot"><span id="table-footnote">Ranks stay fixed when you sort. All dollar figures are USD.</span><span>Sealed data • No wallet connection</span></div>
+      </section>
+      <section id="method" class="method" hidden aria-label="Model methodology"></section>
+      <footer class="footer"><strong>Research, with boundaries.</strong> “No token recorded” does not prove token absence. Values are assumptions; token issuance, allocation and returns are unknown. Nothing here executes a transaction.<span id="source"></span></footer>
+      <noscript><p class="error">Enable JavaScript to explore the local radar. No network connection is required.</p></noscript>
+      <p id="load-error" class="error" hidden>Research data did not load. Run main.ts, then open the generated dashboard/index.html beside its data.js file.</p>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="detail-top"><div id="detail-heading"></div><button id="close-detail" class="close" aria-label="Close protocol details">×</button></div><div id="detail-content"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+out/
+node_modules/
+*.log
+*.tar.gz
+*.jsonl
+evidence/
+.env
+.env.*
+!.env.example
+*keypair*
+credentials
