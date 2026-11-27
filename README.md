@@ -4,7 +4,7 @@
 [![Live rank](https://make.fun/badge/token-radar-01/HuynhCoKho/launch-lens-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard)
 [![Reward](https://make.fun/badge/token-radar-01/HuynhCoKho/launch-lens-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
 
-An offline research radar for protocols that **record no token in a sealed snapshot**. It turns the competition's 758 DefiLlama records into 194 ranked research candidates, including all 40 official watchlist protocols and 154 outside that list. Another 416 protocols with a recorded token are shown separately; 148 products are screened out. These counts refer to the bundled snapshot dated **November 14, 2026**, not the current market.
+An offline research radar for protocols that **record no token in a sealed snapshot**. It turns the competition's 758 DefiLlama records into 194 ranked research candidates, including all 40 official watchlist protocols and 154 outside that list. Another 416 protocols with a recorded token are shown separately; 148 products are screened out. These counts refer to the official kit's snapshot dated **November 14, 2026**, not the current market.
 
 Built for [Build the best token launch radar](https://make.fun/bounty/token-radar-01) on make.fun. The dashboard connects to no wallet, places no trade, calls no API and requires no API key.
 
@@ -15,7 +15,9 @@ Built for [Build the best token launch radar](https://make.fun/bounty/token-rada
 Requires **Node.js 22.18 or newer** and a browser. No packages to install.
 
 ```sh
-node main.ts --input fixtures/snapshot.json --output out
+curl -L -o token-radar-01-kit.tar.gz https://make.fun/c/token-radar-01/kit
+tar -xzf token-radar-01-kit.tar.gz
+node main.ts --input token-radar-01-kit/input/snapshot.json --output out
 ```
 
 Open `out/dashboard/index.html` directly in your browser. The generated page reads the sibling `out/data.js`, so keep the output directory together. It works from `file://` without a server or internet connection.
@@ -24,10 +26,12 @@ The grader runs `node main.ts` with `/input/snapshot.json` and `/output`. You ca
 
 ```sh
 node --test tests/*.test.ts tests/*.test.mjs
-node scripts/verify.mjs out fixtures/snapshot.json
+node scripts/verify.mjs out token-radar-01-kit/input/snapshot.json
 ```
 
-During development, `node main.ts --input fixtures/snapshot.json --output out --preview` writes the board and page before screenshots exist. A preview is **not** a submission artifact: the strict build requires 3–4 real screenshots and writes the canonical dossier.
+The kit's input is deliberately separate from this entry's source; the downloaded kit and archives are ignored by Git. With the kit unpacked as above, all integration tests run. If the input is elsewhere, set `LAUNCH_LENS_SNAPSHOT` to its absolute path before testing (PowerShell: `$env:LAUNCH_LENS_SNAPSHOT = 'C:\\path\\to\\snapshot.json'`). Without an input, two sealed-data integration tests are explicitly skipped while the synthetic unit tests still run.
+
+During development, `node main.ts --input token-radar-01-kit/input/snapshot.json --output out --preview` writes the board and page before screenshots exist. A preview is **not** a submission artifact: the strict build requires 3–4 real screenshots and writes the canonical dossier.
 
 ## Use the radar
 
@@ -38,7 +42,7 @@ During development, `node main.ts --input fixtures/snapshot.json --output out --
 
 ## What a value means
 
-**Facts:** the snapshot's TVL, seven-day TVL change, recorded token indicators, tracking-start date, category and chains. An unchanged copy is provided at `fixtures/snapshot.json` for reproduction. SHA-256: `42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393`.
+**Facts:** the snapshot's TVL, seven-day TVL change, recorded token indicators, tracking-start date, category and chains. Use the unchanged `input/snapshot.json` from the official kit. Its SHA-256 is `42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393`.
 
 **Analysis:** eligible protocols with a positive recorded market cap supply market-cap/TVL ratios, clipped to 0.02–5.00×. Their global median is about **0.2343×** in this snapshot. Each category median is blended with the global median using weight `n / (n + 5)` to reduce small-sample influence. Categories without peers use the global median.
 

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { buildDossier } from '../vendor/makefun-board.ts';
 
 const out = resolve(process.argv[2] ?? 'out');
-const snapshot = JSON.parse(readFileSync(resolve(process.argv[3] ?? 'fixtures/snapshot.json'), 'utf8'));
+const snapshot = JSON.parse(readFileSync(resolve(process.argv[3] ?? 'token-radar-01-kit/input/snapshot.json'), 'utf8'));
 const boardBytes = readFileSync(join(out, 'board.json'));
 assert.ok(boardBytes.length <= 8 * 1024 * 1024, 'board <=8 MiB');
 const board = JSON.parse(boardBytes).rows;

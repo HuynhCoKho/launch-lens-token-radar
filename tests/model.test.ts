@@ -133,10 +133,9 @@ test('dataScript preserves content while escaping script termination and line se
   assert.equal(context.window.RADAR_DATA.rows[0].name, data.rows[0].name);
 });
 
-test('the sealed input produces a complete, valid board and all rows have farm plans', { skip: !implemented }, () => {
-  const input = new URL('../input/snapshot.json', import.meta.url);
-  const kit = new URL('../../token-radar-01-prep-20261127/token-radar-01-kit/input/snapshot.json', import.meta.url);
-  const sealed = model.parseSnapshot(readFileSync(existsSync(input) ? input : kit, 'utf8'));
+const sealedInput = process.env.LAUNCH_LENS_SNAPSHOT || new URL('../token-radar-01-kit/input/snapshot.json', import.meta.url);
+test('the sealed input produces a complete, valid board and all rows have farm plans', { skip: !implemented || !existsSync(sealedInput) }, () => {
+  const sealed = model.parseSnapshot(readFileSync(sealedInput, 'utf8'));
   const data = model.buildRadar(sealed);
   assert.ok(data.rows.length >= 100 && data.rows.length <= 4000);
   assert.equal(data.stats.watchlist, 40);

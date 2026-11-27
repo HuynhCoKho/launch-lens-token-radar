@@ -7,9 +7,9 @@
   "engines": { "node": ">=22.18.0" },
   "scripts": {
     "test": "node --test tests/*.test.ts tests/*.test.mjs",
-    "preview": "node main.ts --input fixtures/snapshot.json --output out --preview",
-    "build": "node main.ts --input fixtures/snapshot.json --output out",
-    "verify": "node scripts/verify.mjs out fixtures/snapshot.json"
+    "preview": "node main.ts --input token-radar-01-kit/input/snapshot.json --output out --preview",
+    "build": "node main.ts --input token-radar-01-kit/input/snapshot.json --output out",
+    "verify": "node scripts/verify.mjs out token-radar-01-kit/input/snapshot.json"
   },
   "license": "MIT"
 }

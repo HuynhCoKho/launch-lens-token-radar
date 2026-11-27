@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
-const input = resolve(root, 'fixtures/snapshot.json');
+const input = process.env.LAUNCH_LENS_SNAPSHOT || resolve(root, 'token-radar-01-kit/input/snapshot.json');
 const run = (...args) => spawnSync(process.execPath, [join(root, 'main.ts'), ...args], { cwd: root, encoding: 'utf8' });
 
 test('help describes the sealed input and preview without creating output', () => {
@@ -31,7 +31,7 @@ test('a missing option value is never interpreted as another option', () => {
   assert.equal(r.status, 2);
   assert.match(r.stderr, /--input needs a path/);
 });
-test('a real sealed snapshot produces identical preview bytes on two runs', () => {
+test('a real sealed snapshot produces identical preview bytes on two runs', { skip: !existsSync(input) }, () => {
   const outputs = [mkdtempSync(join(tmpdir(), 'launch-lens-a-')), mkdtempSync(join(tmpdir(), 'launch-lens-b-'))];
   for (const out of outputs) {
     const r = run('--input', input, '--output', out, '--preview');

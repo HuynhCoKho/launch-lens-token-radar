@@ -10,7 +10,7 @@ The dataset is dated 2026-11-14 and must never be presented as current market da
 - `main.ts` is the Node 22 entry point. It writes `board.json` and `data.js`, copies the static dashboard and actual screenshots, and builds the canonical dossier with the unchanged official library.
 - `dashboard/` presents the board, filters, detail inspector, scenario range, category plans and methodology without a framework or network.
 - `tests/` covers model boundaries, full watchlist coverage, deterministic CLI output and error handling. `scripts/verify.mjs` independently verifies output contract and image/dossier limits.
-- `fixtures/snapshot.json` is an unchanged convenience copy of the official input for local reproduction. The grader's mounted input remains authoritative.
+- The official kit's `input/snapshot.json` stays separate from the entry source. Local integration tests accept its path via `LAUNCH_LENS_SNAPSHOT`; the grader's mounted input is authoritative.
 
 Use observed token market-cap/TVL ratios as imperfect comparables, never as FDV. Shrink category medians toward the global median, damp extreme seven-day changes and use tracking age as a bounded maturity factor. Label low/base/high values as scenarios. No protocol names influence this formula. Farm plans are conditional research checklists with illustrative capital, fee and time budgets; the snapshot does not prove assets, products, rewards or airdrop eligibility.
 

@@ -9,3 +9,4 @@ evidence/
 !.env.example
 *keypair*
 credentials
+token-radar-01-kit/
